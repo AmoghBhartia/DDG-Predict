@@ -36,7 +36,7 @@ The pipeline is built from the following standard blocks:
 
 Within the **`Convoluter`**, two details are non-standard: 
 
-- Firstly, the activation is a **sign-symmetric SiLU**, `sign(x)·SiLU(|x|)`. Symmetry matters here because at the later stages of the model, these numbers either represent pKa shifts or energy contributions. Applying a non-symmetric activation results in the negative shifts being actively compressed against the positive shifts, when there is no physical reason of doing so. Thus it was decided to make this activation completely symmetric. 
+- Firstly, the activation is a **sign-symmetric SiLU**, `sign(x)·SiLU(|x|)`. Symmetry matters here because at the later stages of the model, these numbers either represent pKa shifts or energy contributions. Applying a non-symmetric activation results in the negative shifts being actively compressed against the positive shifts, when there is no physical reason for doing so. Thus it was decided to make this activation completely symmetric. 
 
 - Secondly, the convolution padding is specialised. A normal convolution padding may add artificial 0s at the end or reflect the start values backwards. However, for a protein, the end of a sequence signifies either a C-terminus or an N-terminus. As a result, the model stores C and N-terminus embeddings for each amino acid, which are added onto the ends of the sequence to add useful context that this is the end of the protein sequence. 
 
@@ -47,11 +47,11 @@ A final linear map takes the 4 remaining features to one number per residue.
 
 The (L,1) output from the pKa head and the non-electrostatic head must then be processed: 
 
-1) **pKa head:** Two (L,1) tensors for wildtype and mutant are then passed through a sign preserving tanh function `ADD EQUATION` that bounds the maximum change to ±5 pKa units, which keeps early training stable and matches the expected physical range. This is then added to the unfolded pKa values, which are **approximated by free amino-acid side-chain pKas**. 
+1) **pKa head:** Two (L,1) tensors for wildtype and mutant are then passed through a sign preserving tanh function ($\Delta \mathrm{p}K_a = 5\tanh(x)$) that bounds the maximum change to ±5 pKa units, which keeps early training stable and matches the expected physical range. This is then added to the unfolded pKa values, which are **approximated by free amino-acid side-chain pKas**. 
 
-     The unfolded values are looked up per amino acid from [`amino_acid_info.json`](<../../data/Amino acid information/amino_acid_info.json>) and residues flagged there as non-titratable are masked, ensuring that they complete cancel out and do not impact downstream layers. 
+     The unfolded values are looked up per amino acid from [`amino_acid_info.json`](<../../data/Amino acid information/amino_acid_info.json>) and residues flagged there as non-titratable are masked, ensuring that they completely cancel out and do not impact downstream layers. 
 
-2) **Non-electrostatic head:** Two (L,1) tensors are summed across L to give a (1,1) total non-electrostatic contribution for the wildtype and for the mutant. The difference between the mutant and wildtype is used to caclulate the pH-independent reference energy $\Delta\Delta G_{\mathrm{ref}}$. This is the term that carries packing, hydrophobicity and everything else the model infers from sequence context but cannot attribute to a titratable group.
+2) **Non-electrostatic head:** Two (L,1) tensors are summed across L to give a (1,1) total non-electrostatic contribution for the wildtype and for the mutant. The difference between the mutant and wildtype is used to calculate the pH-independent reference energy $\Delta\Delta G_{\mathrm{ref}}$. This is the term that carries packing, hydrophobicity and everything else the model infers from sequence context but cannot attribute to a titratable group.
 
 ---
 
