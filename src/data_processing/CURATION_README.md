@@ -10,7 +10,7 @@ Curation thresholds are configurable in `config.json` and should be reviewed whe
 
 ## 1. ΔΔG data curation
 
-The preparation pipeline combines source-curated and non-source-curated measurements, groups repeat experiemnts, and rejects rows that fail the data-consistency checks. A single measurement is retained without statistical filtering as it is not possible to check with other experimental results for consistency. 
+The preparation pipeline combines source-curated and non-source-curated measurements, groups repeat experiments, and rejects rows that fail the data-consistency checks. A single measurement is retained without statistical filtering as it is not possible to check with other experimental results for consistency. 
 
 For three or more readings of the same experiment, it is possible to remove outliers. Outliers are removed when a reading x_i is 1.5 times further than the MAD (normal-scaled). 
 
@@ -36,7 +36,7 @@ The sources and reasoning behind the values in [`amino_acid_info.json`](<../../d
 
 A PDB residue number ("Res ID" in PKAD) is **not** necessarily the position in the sequence. It is thus necessary to compare to the entry's own residue-numbering table (`_pdbx_poly_seq_scheme` in the mmCIF file), and the residue letter is checked at that position. 
 
-Records that do not match fall back to a local aligment where close neighbours resiues are checked. If this shift results in virtually a full set of Res IDs aligning for a particular sequence, then only is that shift accepted. Records that neither step can confirm are dropped rather than guessed.
+Records that do not match fall back to a local alignment where close neighbouring residues are checked. If this shift results in virtually a full set of Res IDs aligning for a particular sequence, only then is that shift accepted. Records that neither step can confirm are dropped rather than guessed.
 
 Repeat measurements of the same residue are averaged, and the cleaning summary reports how many records were placed exactly, placed by the fallback, or dropped.
 
