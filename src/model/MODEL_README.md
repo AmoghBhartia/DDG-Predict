@@ -69,7 +69,7 @@ with $R = 1.987\times10^{-3}\ \mathrm{kcal\ mol^{-1}\ K^{-1}}$ and $T$ in Kelvin
 
 **Numerical form.** The linkage function $\Lambda$ is
 
-$$\Lambda(x) = \log_{10}\left(1 + 10^{x}\right) = \frac{\operatorname{softplus}\left(x\ln 10\right)}{\ln 10}$$
+$$\Lambda(x) = \log_{10}\left(1 + 10^{x}\right) = \frac{\mathrm{softplus}\left(x\ln 10\right)}{\ln 10}$$
 
 The two expressions are identical, but the direct form can diverge to infinity and produces NaN gradients. Softplus is linear for large inputs and its derivative stays in $[0, 1]$, preventing this divergence. 
 
