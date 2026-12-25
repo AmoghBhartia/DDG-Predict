@@ -59,7 +59,7 @@ The (L,1) output from the pKa head and the non-electrostatic head must then be p
 
 These terms then provide the input of the Wyman-Tanford equation. The electrostatic contribution comes from thermodynamic linkage: if a residue's pKa differs between the folded and unfolded states, the free energy of folding depends on pH. For one sequence of length $L$, define the sum:
 
-$$\Theta(\mathrm{pH}) = \sum_{i=1}^{L}\left[\,\Lambda\left(\mathrm{pH}-\mathrm{p}K^{\mathrm{fold}}_{a,i}\right) - \Lambda\left(\mathrm{pH}-\mathrm{p}K^{\mathrm{unf}}_{a,i}\right)\right]$$
+$$\Theta(\mathrm{pH}) = \sum_{i=1}^{L}\left[\Lambda\left(\mathrm{pH}-\mathrm{p}K^{\mathrm{fold}}_{a,i}\right) - \Lambda\left(\mathrm{pH}-\mathrm{p}K^{\mathrm{unf}}_{a,i}\right)\right]$$
 
 The prediction is then:
 
