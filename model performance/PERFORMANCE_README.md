@@ -4,9 +4,9 @@
 
 ## Validation
 
-MMseqs2 clusters the 153 wild-type sequences at 30% identity into 132 clusters, and whole clusters are distributed across 10 splits, so no testing-set protein has a close relative on its own training side. After 10 train-test splits and 3 initial seeds for each, the mean absolute error, the RMSE, the bias and the pearson and spearman correlation was calculated. These were then compared to two dummy models. One takes a global mean of the training set, and the second takes a mean for each possible substitution (e.g. mutating an A to a Q). 
+MMseqs2 clusters the 153 wild-type sequences at 30% identity into 132 clusters, and whole clusters are distributed across 10 splits, so no testing-set protein has a close relative on its own training side. After 10 train-test splits and 3 initial seeds for each, the mean absolute error, the RMSE, the bias and the pearson and spearman correlations were calculated. These were then compared to two dummy models. One takes a global mean of the training set, and the second takes a mean for each possible substitution (e.g. mutating an A to a Q). 
 
-These results were then averages across all 30 runs, and final values have been shown below:
+These results were then averaged across all 30 runs, and final values have been shown below:
 
 | Predictor | Mean absolute error | Root mean squared error | Bias | Pearson | Spearman |
 | --------- | ------------------- | ----------------------- | ---- | ------- | -------- |
@@ -44,8 +44,8 @@ Table 1: Out-of-fold predictions for Lysozyme C, hen egg white, taken from that 
 
 Table 1 is typical of how the model behaves, including its failures. The stabilising mutations A49V, A49L and E53A come out with the correct sign and roughly the right size, and *E53A* at two pH values is close on both. The model does show a clear pH dependence and generally follows the right trend, though *N64D* shows a systematic offset and gets the sign wrong at pH 3.5.
 
-Some reponses are however innacurate. For instance *G120P* has a predicted value of −1.47 against a measured +0.10. At the same time, *E53H* has a predicted value of -0.04 compared to a measured value of +3.43. These results show opposite direction responses. In some cases, the model badly underpredicts, whilst in other cases the model padbly overpredicts. 
+Some responses are however inaccurate. For instance *G120P* has a predicted value of −1.47 against a measured +0.10. At the same time, *E53H* has a predicted value of -0.04 compared to a measured value of +3.43. These results show opposite direction responses. In some cases, the model badly underpredicts, whilst in other cases the model badly overpredicts. 
 
-This is due to two competiting effects. One of the limitations discussed in the results readme `` ADD LINK `` is that the dataset is inherently biased towards more extreme values. This means that the model get skewed (especially after training for more than 5 epochs) and overpredicts numbers in a bid to reduce the large errors caused by those heavily stabilising and destabilising mutations.
+This is due to two competing effects. One of the limitations discussed in the results readme ([see Limitations](../results/RESULTS_README.md#limitations)) is that the dataset is inherently biased towards more extreme values. This means that the model gets skewed (especially after training for more than 5 epochs) and overpredicts numbers in a bid to reduce the large errors caused by those heavily stabilising and destabilising mutations.
 
 On the other hand, the model badly underpredicts in some cases. This is a consequence of mean collapse. When the model is not sure about the **sign of the answer**, it is always safer to collapse to the mean, because predicting a large positive number when the true answer is a large negative number leads to a huge error. The model decides it is simply better to predict a value near 0 to avoid the risk of a really large error. 
